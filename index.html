@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fin de la Pobreza — Dignidad, Oportunidades y Red Comunitaria (ODS 1)</title>
+
+  <!-- Google Fonts: Montserrat (Títulos) & Open Sans (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration con paleta exacta del documento -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FBF8F1',
+            cremaCard: '#F9F5E7',
+            azulProfundo: '#1F4E5F',
+            verdeTeal: '#2E7D6B',
+            verdeHoja: '#578E6C',
+            terracota: '#C85A32',
+            ambar: '#E3A83B',
+            maiz: '#F3E5AB',
+            tinta: '#233136',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Open Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 6px 24px -4px rgba(31, 78, 95, 0.08)',
+            polaroid: '0 10px 25px -5px rgba(31, 78, 95, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF8F1;
+      color: #233136;
+      font-family: 'Open Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Transición suave entre páginas (SPA) */
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Textura sutil de papel editorial */
+    .editorial-paper {
+      background-image: radial-gradient(rgba(31, 78, 95, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Estilo Polaroid cálido del moodboard */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 12px 12px 20px 12px;
+      border: 1px solid rgba(31, 78, 95, 0.14);
+      border-radius: 14px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 16px 32px -8px rgba(31, 78, 95, 0.18);
+    }
+
+    /* Indicador activo en barra de navegación */
+    .nav-btn {
+      position: relative;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: #1F4E5F;
+      font-weight: 700;
+      background-color: #F3E5AB;
+    }
+
+    /* Marcador pulsante del mapa UVM */
+    .map-pin {
+      transition: transform 0.2s ease;
+    }
+    .map-pin:hover, .map-pin.selected {
+      transform: scale(1.16);
+    }
+
+    /* =========================================================
+         ANIMACIONES DE PERSONAJES / MONITOS EN "QUIÉNES SOMOS"
+    ========================================================== */
+    @keyframes monitoFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes monitoBreath {
+      0%, 100% {
+        transform: scale(1, 1);
+      }
+      50% {
+        transform: scale(1.018, 0.985);
+      }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+      96% {
+        transform: scaleY(0.08);
+      }
+    }
+
+    @keyframes waveArm {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(-22deg);
+      }
+      60% {
+        transform: rotate(14deg);
+      }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.04);
+      }
+    }
+
+    @keyframes leafSway {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(7deg);
+      }
+    }
+
+    .monito-stage {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .monito-body-group {
+      transform-origin: 100px 145px;
+      animation: monitoFloat 3.8s ease-in-out infinite, monitoBreath 3.8s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .monito-card-small .monito-body-group {
+      transform-origin: 80px 120px;
+    }
+
+    .monito-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 4.6s infinite;
+    }
+
+    .monito-arm-wave {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transition: transform 0.25s ease;
+    }
+
+    .monito-leaf {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: leafSway 3.2s ease-in-out infinite;
+    }
+
+    .monito-role-badge {
+      animation: badgePulse 2.8s ease-in-out infinite;
+    }
+
+    /* Gestos al pasar el cursor (hover) o activar saludo por clic */
+    .monito-stage:hover .monito-arm-wave,
+    .monito-stage.is-waving .monito-arm-wave {
+      animation: waveArm 0.75s ease-in-out infinite;
+    }
+
+    .monito-stage:hover .monito-body-group,
+    .monito-stage.is-waving .monito-body-group {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .monito-stage.is-waving .monito-eye {
+      animation: none;
+      transform: scaleY(0.12);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .monito-body-group,
+      .monito-eye,
+      .monito-arm-wave,
+      .monito-leaf,
+      .monito-role-badge {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="editorial-paper min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       BARRA DE NAVEGACIÓN SUPERIOR FIJA (4 PÁGINAS)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-crema/95 backdrop-blur-md border-b border-azulProfundo/15 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo / Identidad -->
+        <button onclick="navigateTo('inicio')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-azulProfundo flex items-center justify-center text-maiz shadow-sm group-hover:bg-verdeTeal transition-colors">
+            <!-- Ícono SVG Brote / Semilla -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 20h10" />
+              <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-heading font-extrabold text-azulProfundo text-base sm:text-lg leading-tight tracking-tight">
+              Dignidad y Red
+            </span>
+            <span class="block text-xs font-semibold text-verdeTeal tracking-wide">
+              ODS 1 · Fin de la Pobreza
+            </span>
+          </div>
+        </button>
+
+        <!-- Menú Desktop (4 Páginas) -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-2 bg-cremaCard p-1.5 rounded-2xl border border-azulProfundo/10">
+          <button data-nav="inicio" onclick="navigateTo('inicio')" class="nav-btn active px-4 py-2 rounded-xl text-sm font-semibold text-tinta/80 hover:text-azulProfundo">
+            Inicio
+          </button>
+          <button data-nav="desarrollo" onclick="navigateTo('desarrollo')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-tinta/80 hover:text-azulProfundo">
+            Desarrollo
+          </button>
+          <button data-nav="quienes" onclick="navigateTo('quienes')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-tinta/80 hover:text-azulProfundo">
+            Quiénes somos
+          </button>
+          <button data-nav="encontrarnos" onclick="navigateTo('encontrarnos')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-tinta/80 hover:text-azulProfundo">
+            Cómo encontrarnos
+          </button>
+        </nav>
+
+        <!-- CTA Desktop + Botón Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('encontrarnos', 'formulario')" class="hidden sm:inline-flex items-center gap-2 bg-terracota hover:bg-[#b04c27] text-white font-heading font-bold text-sm px-5 py-2.5 rounded-full shadow-sm transition-all active:scale-95">
+            <span>Súmate</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-cremaCard border border-azulProfundo/15 text-azulProfundo hover:bg-maiz/50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-crema border-t border-azulProfundo/10 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <button data-nav="inicio" onclick="navigateTo('inicio'); toggleMobileMenu(false)" class="nav-btn active w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">
+        1. Inicio
+      </button>
+      <button data-nav="desarrollo" onclick="navigateTo('desarrollo'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">
+        2. Desarrollo
+      </button>
+      <button data-nav="quienes" onclick="navigateTo('quienes'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">
+        3. Quiénes somos
+      </button>
+      <button data-nav="encontrarnos" onclick="navigateTo('encontrarnos'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">
+        4. Cómo encontrarnos
+      </button>
+      <div class="pt-2">
+        <button onclick="navigateTo('encontrarnos', 'formulario'); toggleMobileMenu(false)" class="w-full bg-terracota text-white font-heading font-bold text-sm py-3 rounded-full shadow">
+          Súmate a la Red Comunitaria
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTENEDOR PRINCIPAL DE LAS 4 VISTAS
+  ========================================================== -->
+  <main class="flex-grow">
+
+    <!-- =======================================================
+         PÁGINA 1: INICIO
+    ======================================================== -->
+    <section id="page-inicio" class="page-view active">
+      <!-- Hero Principal -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+        <div class="bg-cremaCard border border-azulProfundo/15 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Columna de Texto -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maiz/75 border border-ambar/40 text-azulProfundo text-xs font-heading font-bold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                <span>Iniciativa Comunitaria · ODS 1 Fin de la Pobreza</span>
+              </div>
+
+              <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-azulProfundo leading-tight">
+                Caminos Dignos Hacia el Fin de la Pobreza
+              </h1>
+
+              <p class="text-base sm:text-lg text-tinta/85 leading-relaxed">
+                Impulsamos la autonomía y el bienestar de las personas y familias mediante el acceso a <strong>empleo digno</strong>, <strong>capacitación laboral</strong>, <strong>educación</strong>, <strong>protección social</strong> y <strong>redes comunitarias de apoyo mutuo</strong> y soberanía alimentaria sin estigmatización.
+              </p>
+
+              <!-- Botones CTA principales -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button onclick="navigateTo('encontrarnos', 'formulario')" class="inline-flex items-center gap-2.5 bg-terracota hover:bg-[#b04c27] text-white font-heading font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5">
+                  <span>Súmate</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+
+                <button onclick="navigateTo('desarrollo')" class="inline-flex items-center gap-2.5 bg-verdeTeal hover:bg-[#236355] text-white font-heading font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5">
+                  <span>Ver programas</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Ruta rápida de usuario -->
+              <div class="pt-4 border-t border-azulProfundo/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-tinta/75">
+                <span class="flex items-center gap-1.5 font-semibold text-azulProfundo">
+                  <svg class="w-4 h-4 text-verdeTeal" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Orientación gratuita y confidencial
+                </span>
+                <span class="flex items-center gap-1.5 font-semibold text-azulProfundo">
+                  <svg class="w-4 h-4 text-verdeTeal" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Talleres y red solidaria en UVM
+                </span>
+              </div>
+            </div>
+
+            <!-- Columna Visual / Fotografía Editorial -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-azulProfundo/15 shadow-polaroid bg-white p-2.5">
+                <img
+                  src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.src='https://placehold.co/800x600/2E7D6B/FBF8F1?text=Trabajo+Comunitario+y+Apoyo+Mutuo'"
+                  alt="Trabajo comunitario y apoyo mutuo"
+                  class="w-full h-72 sm:h-80 object-cover rounded-xl"
+                />
+                <div class="mt-3 px-2 py-1 flex items-center justify-between">
+                  <div>
+                    <p class="font-heading font-bold text-sm text-azulProfundo">Red de Solidaridad Comunitaria</p>
+                    <p class="text-xs text-tinta/70">Alimentando y fortaleciendo la comunidad desde lo local.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-maiz text-azulProfundo font-heading font-bold text-xs">
+                    ODS 1
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección: Los 3 Pilares de Acción y Bienestar -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-terracota">Arquitectura de Bienestar</span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo mt-1">
+              Pilares de Acción y Bienestar
+            </h2>
+          </div>
+          <p class="text-sm text-tinta/75 max-w-md">
+            Tres líneas de acompañamiento integral diseñadas para transformar oportunidades reales en autonomía sostenible.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Tarjeta 1: Empleo y Capacitación -->
+          <article class="bg-white rounded-2xl border border-azulProfundo/15 overflow-hidden shadow-editorial flex flex-col justify-between hover:border-terracota/50 transition-all">
+            <div>
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/600x400/1F4E5F/FBF8F1?text=Empleo+y+Capacitacion'"
+                  alt="Taller de capacitación laboral y oficios"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 bg-azulProfundo text-white text-xs font-heading font-bold px-3 py-1 rounded-full">
+                  Pilar 01
+                </span>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <!-- Ícono Maletín / Oficio -->
+                  <div class="w-9 h-9 rounded-xl bg-maiz/70 text-azulProfundo flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-heading font-bold text-lg text-azulProfundo">Empleo y Capacitación</h3>
+                </div>
+                <p class="text-sm text-tinta/80 leading-relaxed">
+                  Bolsa de orientación laboral, formación en oficios técnicos, economía social y acompañamiento para emprendimientos locales con ingresos justos.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button onclick="navigateTo('desarrollo', 'programas-section', 'Empleo Digno')" class="inline-flex items-center gap-1.5 text-terracota hover:text-azulProfundo font-heading font-bold text-sm transition-colors">
+                <span>Conocer más</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Educación y Salud -->
+          <article class="bg-white rounded-2xl border border-azulProfundo/15 overflow-hidden shadow-editorial flex flex-col justify-between hover:border-verdeTeal/50 transition-all">
+            <div>
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/600x400/2E7D6B/FBF8F1?text=Educacion+y+Salud'"
+                  alt="Talleres educativos y bienestar comunitario"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 bg-verdeTeal text-white text-xs font-heading font-bold px-3 py-1 rounded-full">
+                  Pilar 02
+                </span>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <!-- Ícono Educación / Bienestar -->
+                  <div class="w-9 h-9 rounded-xl bg-verdeTeal/15 text-verdeTeal flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-heading font-bold text-lg text-azulProfundo">Educación y Salud</h3>
+                </div>
+                <p class="text-sm text-tinta/80 leading-relaxed">
+                  Gestión de becas, talleres de alfabetización digital y financiera, educación nutricional y jornadas de protección social y salud preventiva.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button onclick="navigateTo('desarrollo', 'programas-section', 'Educación y Bienestar')" class="inline-flex items-center gap-1.5 text-terracota hover:text-azulProfundo font-heading font-bold text-sm transition-colors">
+                <span>Conocer más</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Red y Apoyo Local -->
+          <article class="bg-white rounded-2xl border border-azulProfundo/15 overflow-hidden shadow-editorial flex flex-col justify-between hover:border-ambar/70 transition-all">
+            <div>
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/600x400/C85A32/FBF8F1?text=Red+y+Apoyo+Local'"
+                  alt="Huerto urbano y soberanía alimentaria comunitaria"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 bg-terracota text-white text-xs font-heading font-bold px-3 py-1 rounded-full">
+                  Pilar 03
+                </span>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <!-- Ícono Manos con Corazón -->
+                  <div class="w-9 h-9 rounded-xl bg-terracota/15 text-terracota flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-heading font-bold text-lg text-azulProfundo">Red y Apoyo Local</h3>
+                </div>
+                <p class="text-sm text-tinta/80 leading-relaxed">
+                  Alianzas vecinales, voluntariado activo, cocinas comunitarias y circuitos cortos de soberanía alimentaria para garantizar el derecho a la alimentación.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button onclick="navigateTo('desarrollo', 'ejes-section')" class="inline-flex items-center gap-1.5 text-terracota hover:text-azulProfundo font-heading font-bold text-sm transition-colors">
+                <span>Conocer más</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Franja de Valores e Impacto Interactivo -->
+      <div class="bg-azulProfundo text-crema py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-maiz/20 text-maiz text-xs font-heading font-bold uppercase tracking-wider">
+                Nuestros Principios
+              </span>
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
+                Oportunidades reales sin estigmatización
+              </h2>
+              <p class="text-sm text-crema/85 leading-relaxed">
+                Cada acción nace del respeto profundo a la dignidad humana. Selecciona un valor para conocer cómo lo aplicamos en nuestra red comunitaria:
+              </p>
+            </div>
+
+            <div class="lg:col-span-7">
+              <!-- Botones interactivos de valores -->
+              <div class="flex flex-wrap gap-2.5 mb-4" id="valores-tabs">
+                <button onclick="selectValor('empatia')" data-valor="empatia" class="valor-pill px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-maiz text-azulProfundo transition-all">
+                  Empatía
+                </button>
+                <button onclick="selectValor('dignidad')" data-valor="dignidad" class="valor-pill px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                  Dignidad Humana
+                </button>
+                <button onclick="selectValor('solidaridad')" data-valor="solidaridad" class="valor-pill px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                  Solidaridad
+                </button>
+                <button onclick="selectValor('esperanza')" data-valor="esperanza" class="valor-pill px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                  Esperanza Activa
+                </button>
+              </div>
+
+              <!-- Tarjeta dinámica del valor seleccionado -->
+              <div id="valor-display" class="bg-white/10 border border-white/15 rounded-2xl p-6 backdrop-blur-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 id="valor-title" class="font-heading font-bold text-lg text-maiz">Empatía y Escucha Activa</h3>
+                    <p id="valor-desc" class="text-sm text-crema/90 mt-1.5 leading-relaxed">
+                      Reconocemos las realidades y saberes de cada familia antes de proponer soluciones, construyendo rutas personalizadas de acompañamiento.
+                    </p>
+                  </div>
+                  <div class="shrink-0 bg-verdeTeal/80 px-4 py-3 rounded-xl text-center border border-white/15">
+                    <span id="valor-stat" class="block font-heading font-extrabold text-2xl text-white">+320</span>
+                    <span id="valor-stat-label" class="text-xs text-maiz font-semibold">Familias acompañadas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PÁGINA 2: DESARROLLO (5 EJES + PROGRAMAS Y OPORTUNIDADES)
+    ======================================================== -->
+    <section id="page-desarrollo" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Encabezado Editorial -->
+        <div class="bg-cremaCard border border-azulProfundo/15 rounded-3xl p-6 sm:p-10 mb-10 shadow-editorial">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-verdeTeal/15 text-verdeTeal font-heading font-bold text-xs uppercase tracking-wider mb-3">
+            Desarrollo del Tema · ODS 1 &amp; Soberanía Comunitaria
+          </span>
+          <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-azulProfundo">
+            Soberanía, Trabajo Digno y Solidaridad Comunitaria
+          </h1>
+          <p class="text-base text-tinta/80 mt-3 max-w-3xl leading-relaxed">
+            Construimos sistemas locales justos donde el acceso al empleo, la educación y la alimentación saludable se articulan en un ciclo comunitario participativo.
+          </p>
+
+          <!-- Sub-navegación interna rápida -->
+          <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-azulProfundo/10">
+            <a href="#ejes-section" class="px-4 py-2 rounded-xl bg-azulProfundo text-white font-heading font-bold text-xs sm:text-sm hover:bg-verdeTeal transition-colors">
+              1. Los 5 Ejes de Soberanía Alimentaria
+            </a>
+            <a href="#programas-section" class="px-4 py-2 rounded-xl bg-maiz text-azulProfundo font-heading font-bold text-xs sm:text-sm hover:bg-ambar/60 transition-colors">
+              2. Programas y Oportunidades Activas
+            </a>
+          </div>
+        </div>
+
+        <!-- BLOQUE A: LOS 5 EJES DE SOBERANÍA Y SOLIDARIDAD ALIMENTARIA COMUNITARIA -->
+        <div id="ejes-section" class="mb-16 scroll-mt-24">
+          <div class="mb-8">
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo">
+              Modelo Circular: 5 Ejes de Solidaridad Comunitaria
+            </h2>
+            <p class="text-sm sm:text-base text-tinta/75 mt-1">
+              Desde la tierra hasta la mesa y la organización vecinal: explora cada eslabón de nuestra red local.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Eje 1: Producción Sostenible -->
+            <div class="bg-white rounded-2xl border border-azulProfundo/15 p-6 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-verdeHoja/10 rounded-bl-full -mr-4 -mt-4"></div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-verdeHoja text-white font-heading font-extrabold flex items-center justify-center text-lg">1</span>
+                  <!-- SVG Brote -->
+                  <svg class="w-7 h-7 text-verdeHoja" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20v-8m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+                  </svg>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80"
+                  onerror="this.src='https://placehold.co/600x320/578E6C/FBF8F1?text=Produccion+Sostenible'"
+                  alt="Diversidad de semillas criollas y cosecha"
+                  class="w-full h-36 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-heading font-bold text-lg text-azulProfundo uppercase tracking-tight">
+                  1. Producción Sostenible
+                </h3>
+                <ul class="mt-3 space-y-2 text-sm text-tinta/85">
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Diversidad y resguardo de semillas criollas</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Manejo agroecológico libre de agrotóxicos</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Trabajo colectivo de la tierra en huertos urbanos</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3 border-t border-azulProfundo/10 text-xs font-semibold text-verdeTeal flex items-center justify-between">
+                <span>Siguiente etapa</span>
+                <span>2. Distribución Local →</span>
+              </div>
+            </div>
+
+            <!-- Eje 2: Distribución Local -->
+            <div class="bg-white rounded-2xl border border-azulProfundo/15 p-6 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-ambar/15 rounded-bl-full -mr-4 -mt-4"></div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-ambar text-azulProfundo font-heading font-extrabold flex items-center justify-center text-lg">2</span>
+                  <!-- SVG Canasta -->
+                  <svg class="w-7 h-7 text-terracota" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10h14l-1.5 9h-11L5 10zm4-4l3-3 3 3m-6 0h6" />
+                  </svg>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=700&q=80"
+                  onerror="this.src='https://placehold.co/600x320/E3A83B/1F4E5F?text=Distribucion+Local'"
+                  alt="Mercado local de productores y consumidores"
+                  class="w-full h-36 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-heading font-bold text-lg text-azulProfundo uppercase tracking-tight">
+                  2. Distribución Local
+                </h3>
+                <ul class="mt-3 space-y-2 text-sm text-tinta/85">
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Circuitos cortos sin intermediarios abusivos</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Red directa de productores y consumidores</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Precios justos que dignifican el trabajo</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3 border-t border-azulProfundo/10 text-xs font-semibold text-verdeTeal flex items-center justify-between">
+                <span>Siguiente etapa</span>
+                <span>3. Transformación →</span>
+              </div>
+            </div>
+
+            <!-- Eje 3: Transformación y Valor Agregado -->
+            <div class="bg-white rounded-2xl border border-azulProfundo/15 p-6 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-terracota/10 rounded-bl-full -mr-4 -mt-4"></div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-terracota text-white font-heading font-extrabold flex items-center justify-center text-lg">3</span>
+                  <svg class="w-7 h-7 text-terracota" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80"
+                  onerror="this.src='https://placehold.co/600x320/C85A32/FBF8F1?text=Cocinas+Comunitarias'"
+                  alt="Cocinas comunitarias y preparación colectiva"
+                  class="w-full h-36 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-heading font-bold text-lg text-azulProfundo uppercase tracking-tight">
+                  3. Transformación y Valor Agregado
+                </h3>
+                <ul class="mt-3 space-y-2 text-sm text-tinta/85">
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Cocinas comunitarias abiertas y colaborativas</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Talleres de conservación de alimentos y conservas</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Rescate de recetas tradicionales y oficios</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3 border-t border-azulProfundo/10 text-xs font-semibold text-verdeTeal flex items-center justify-between">
+                <span>Siguiente etapa</span>
+                <span>4. Acceso Consciente →</span>
+              </div>
+            </div>
+
+            <!-- Eje 4: Acceso y Consumo Consciente -->
+            <div class="bg-white rounded-2xl border border-azulProfundo/15 p-6 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-verdeTeal/10 rounded-bl-full -mr-4 -mt-4"></div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-verdeTeal text-white font-heading font-extrabold flex items-center justify-center text-lg">4</span>
+                  <svg class="w-7 h-7 text-verdeTeal" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
+                  onerror="this.src='https://placehold.co/600x320/2E7D6B/FBF8F1?text=Acceso+y+Consumo+Consciente'"
+                  alt="Alimentación saludable y educación nutricional"
+                  class="w-full h-36 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-heading font-bold text-lg text-azulProfundo uppercase tracking-tight">
+                  4. Acceso y Consumo Consciente
+                </h3>
+                <ul class="mt-3 space-y-2 text-sm text-tinta/85">
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Educación nutricional práctica para familias</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Garantía efectiva del derecho a la alimentación</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracota font-bold">•</span>
+                    <span>Fomento de alimentación nutritiva de temporada</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3 border-t border-azulProfundo/10 text-xs font-semibold text-verdeTeal flex items-center justify-between">
+                <span>Siguiente etapa</span>
+                <span>5. Gestión Comunitaria →</span>
+              </div>
+            </div>
+
+            <!-- Eje 5: Gestión Comunitaria y Política Pública -->
+            <div class="md:col-span-2 bg-azulProfundo text-crema rounded-2xl border border-azulProfundo p-6 sm:p-8 shadow-editorial flex flex-col justify-between">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                <div class="sm:col-span-7 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-maiz text-azulProfundo font-heading font-extrabold flex items-center justify-center text-lg">5</span>
+                    <span class="text-xs font-heading font-bold uppercase tracking-wider text-maiz">Gobernanza y Red</span>
+                  </div>
+                  <h3 class="font-heading font-bold text-xl text-white uppercase">
+                    5. Gestión Comunitaria y Política Pública
+                  </h3>
+                  <ul class="space-y-2 text-sm text-crema/90">
+                    <li class="flex items-start gap-2">
+                      <span class="text-ambar font-bold">•</span>
+                      <span>Toma de decisiones colectiva en asambleas abiertas</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <span class="text-ambar font-bold">•</span>
+                      <span>Incidencia pública para programas de protección social</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <span class="text-ambar font-bold">•</span>
+                      <span>Consolidación permanente de la red de apoyo mutuo</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="sm:col-span-5">
+                  <img
+                    src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=80"
+                    onerror="this.src='https://placehold.co/600x400/1F4E5F/F3E5AB?text=Asamblea+Comunitaria'"
+                    alt="Toma de decisiones colectiva y asamblea"
+                    class="w-full h-44 object-cover rounded-xl border border-white/20"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOQUE B: PROGRAMAS Y OPORTUNIDADES ACTIVAS (CON FILTRO E INSCRIPCIÓN MODAL) -->
+        <div id="programas-section" class="scroll-mt-24">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-heading font-bold uppercase tracking-widest text-terracota">Convocatorias Abiertas</span>
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo mt-1">
+                Programas y Oportunidades Activas
+              </h2>
+            </div>
+
+            <!-- Filtros interactivos por categoría -->
+            <div class="flex flex-wrap gap-2" id="program-filters">
+              <button onclick="filterPrograms('Todos')" data-filter="Todos" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-azulProfundo text-white transition-all">
+                Todos (6)
+              </button>
+              <button onclick="filterPrograms('Empleo Digno')" data-filter="Empleo Digno" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-white border border-azulProfundo/15 text-azulProfundo hover:bg-maiz/50 transition-all">
+                Empleo Digno
+              </button>
+              <button onclick="filterPrograms('Educación y Bienestar')" data-filter="Educación y Bienestar" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-white border border-azulProfundo/15 text-azulProfundo hover:bg-maiz/50 transition-all">
+                Educación y Bienestar
+              </button>
+              <button onclick="filterPrograms('Red Solidaria')" data-filter="Red Solidaria" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold bg-white border border-azulProfundo/15 text-azulProfundo hover:bg-maiz/50 transition-all">
+                Red Solidaria
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid dinámico de programas -->
+          <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Renderizado dinámicamente mediante JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PÁGINA 3: QUIÉNES SOMOS
+    ======================================================== -->
+    <section id="page-quienes" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Encabezado Editorial -->
+        <div class="bg-cremaCard border border-azulProfundo/15 rounded-3xl p-6 sm:p-10 mb-12 shadow-editorial">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-maiz text-azulProfundo font-heading font-bold text-xs uppercase tracking-wider">
+                Identidad y Compromiso Colectivo
+              </span>
+              <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-azulProfundo">
+                El equipo detrás de la dignidad, la tierra y la solidaridad comunitaria
+              </h1>
+              <p class="text-base text-tinta/85 leading-relaxed">
+                Somos estudiantes, gestores sociales y vecinos comprometidos con erradicar la pobreza desde la raíz: fortaleciendo capacidades humanas, creando redes de apoyo mutuo y defendiendo el derecho a una vida digna sin asistencialismo ni estigmatización.
+              </p>
+              <p class="font-heading font-bold italic text-verdeTeal text-base">
+                “Nuestro compromiso con la tierra, el trabajo justo y la comunidad.”
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-azulProfundo/15">
+              <h3 class="font-heading font-bold text-sm text-azulProfundo uppercase tracking-wider mb-3">
+                Ficha del Proyecto
+              </h3>
+              <ul class="space-y-2.5 text-sm text-tinta/85">
+                <li class="flex justify-between border-b border-azulProfundo/10 pb-1.5">
+                  <span class="font-semibold text-azulProfundo">Objetivo Global:</span>
+                  <span>ODS 1 · Fin de la Pobreza</span>
+                </li>
+                <li class="flex justify-between border-b border-azulProfundo/10 pb-1.5">
+                  <span class="font-semibold text-azulProfundo">Sede Base:</span>
+                  <span>Vinculación Social UVM</span>
+                </li>
+                <li class="flex justify-between">
+                  <span class="font-semibold text-azulProfundo">Enfoque:</span>
+                  <span>Participativo y Comunitario</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equipo Coordinador del Proyecto (Integrantes de la Plantilla) -->
+        <div class="mb-14">
+          <div class="mb-7">
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-terracota">Equipo Coordinador</span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo mt-1">
+              Fundadores y Diseño de la Iniciativa
+            </h2>
+            <p class="text-xs sm:text-sm text-tinta/75 mt-1">
+              Pasa el cursor o haz clic sobre cada personaje para saludar y conocer su rol en la red.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <!-- Integrante 1: Allison Vizcaíno -->
+            <div class="polaroid-card -rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Allison Vizcaíno saluda desde Coordinación Comunitaria y Alianzas')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-maiz via-cremaCard to-terracota/20 border border-azulProfundo/10 mb-4 flex items-center justify-center p-3 relative" title="Haz clic para saludar a Allison">
+                <span class="monito-role-badge absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-terracota text-white font-heading font-bold text-[10px] tracking-wide shadow-xs">
+                  Alianzas
+                </span>
+                <!-- Monito Ilustrado Animado SVG: Allison Vizcaíno -->
+                <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Personaje animado de Allison Vizcaíno">
+                  <circle cx="100" cy="102" r="82" fill="#F3E5AB" opacity="0.55" />
+                  <circle cx="100" cy="102" r="74" fill="none" stroke="#C85A32" stroke-width="1.8" stroke-dasharray="5 5" />
+                  <!-- Brote animado -->
+                  <g class="monito-leaf">
+                    <path d="M144 58c-8 1-14 7-15 15 8-1 14-7 15-15z" fill="#2E7D6B" />
+                    <path d="M150 70c-7-2-14 2-17 9 7 2 14-2 17-9z" fill="#578E6C" />
+                  </g>
+                  <!-- Cuerpo y cabeza del monito -->
+                  <g class="monito-body-group">
+                    <!-- Brazo izquierdo que saluda -->
+                    <g class="monito-arm-wave">
+                      <path d="M64 128 Q44 106 48 84" fill="none" stroke="#C85A32" stroke-width="10" stroke-linecap="round" />
+                      <circle cx="48" cy="82" r="6" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2" />
+                    </g>
+                    <!-- Brazo derecho -->
+                    <path d="M136 128 Q154 138 152 154" fill="none" stroke="#C85A32" stroke-width="10" stroke-linecap="round" />
+                    <circle cx="152" cy="155" r="6" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2" />
+                    <!-- Torso -->
+                    <path d="M58 172c5-25 20-40 42-40s37 15 42 40" fill="#C85A32" />
+                    <path d="M84 132 L100 152 L116 132" fill="#F3E5AB" />
+                    <!-- Cabeza -->
+                    <circle cx="100" cy="86" r="28" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.5" />
+                    <!-- Cabello -->
+                    <path d="M70 84c0-20 13-33 30-33s30 13 30 33c-5-10-15-15-30-15s-25 5-30 15z" fill="#1F4E5F" />
+                    <!-- Ojos con parpadeo -->
+                    <g class="monito-eye">
+                      <circle cx="89" cy="88" r="3.4" fill="#1F4E5F" />
+                      <circle cx="111" cy="88" r="3.4" fill="#1F4E5F" />
+                    </g>
+                    <!-- Mejillas y sonrisa -->
+                    <circle cx="82" cy="95" r="4" fill="#E3A83B" opacity="0.55" />
+                    <circle cx="118" cy="95" r="4" fill="#E3A83B" opacity="0.55" />
+                    <path d="M93 98 Q100 104 107 98" fill="none" stroke="#1F4E5F" stroke-width="2.3" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center px-2">
+                <h3 class="font-heading font-extrabold text-lg text-azulProfundo">Allison Vizcaíno</h3>
+                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-terracota/15 text-terracota font-heading font-bold text-xs">
+                  Coordinación Comunitaria y Alianzas
+                </span>
+                <p class="text-xs text-tinta/75 mt-2.5 leading-relaxed">
+                  Articula vínculos con colectivos locales, redes de apoyo mutuo y programas de inclusión social.
+                </p>
+              </div>
+            </div>
+
+            <!-- Integrante 2: Ignacio Núñez -->
+            <div class="polaroid-card rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Ignacio Núñez saluda desde Empleo Digno y Capacitación Laboral')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-azulProfundo/15 via-cremaCard to-verdeTeal/20 border border-azulProfundo/10 mb-4 flex items-center justify-center p-3 relative" title="Haz clic para saludar a Ignacio">
+                <span class="monito-role-badge absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-verdeTeal text-white font-heading font-bold text-[10px] tracking-wide shadow-xs">
+                  Empleo Digno
+                </span>
+                <!-- Monito Ilustrado Animado SVG: Ignacio Núñez -->
+                <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Personaje animado de Ignacio Núñez">
+                  <circle cx="100" cy="102" r="82" fill="#1F4E5F" opacity="0.11" />
+                  <circle cx="100" cy="102" r="74" fill="none" stroke="#1F4E5F" stroke-width="1.8" stroke-dasharray="5 5" />
+                  <!-- Detalle de brote -->
+                  <g class="monito-leaf">
+                    <path d="M52 56c8 0 13 5 14 13-8 0-13-5-14-13z" fill="#E3A83B" />
+                  </g>
+                  <!-- Cuerpo y cabeza del monito -->
+                  <g class="monito-body-group">
+                    <!-- Brazo izquierdo -->
+                    <path d="M64 128 Q46 138 48 154" fill="none" stroke="#1F4E5F" stroke-width="10" stroke-linecap="round" />
+                    <circle cx="48" cy="155" r="6" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2" />
+                    <!-- Brazo derecho que saluda -->
+                    <g class="monito-arm-wave">
+                      <path d="M136 128 Q156 106 152 84" fill="none" stroke="#1F4E5F" stroke-width="10" stroke-linecap="round" />
+                      <circle cx="152" cy="82" r="6" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2" />
+                    </g>
+                    <!-- Torso -->
+                    <path d="M58 172c5-25 20-40 42-40s37 15 42 40" fill="#1F4E5F" />
+                    <path d="M90 132 L100 148 L110 132" fill="#2E7D6B" />
+                    <!-- Cabeza -->
+                    <circle cx="100" cy="86" r="28" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.5" />
+                    <!-- Cabello -->
+                    <path d="M72 82c2-18 13-29 28-29s26 11 28 29c-8-7-18-10-28-10s-20 3-28 10z" fill="#2E7D6B" />
+                    <!-- Ojos con parpadeo -->
+                    <g class="monito-eye">
+                      <circle cx="89" cy="88" r="3.4" fill="#1F4E5F" />
+                      <circle cx="111" cy="88" r="3.4" fill="#1F4E5F" />
+                    </g>
+                    <!-- Sonrisa -->
+                    <path d="M93 98 Q100 103 107 98" fill="none" stroke="#1F4E5F" stroke-width="2.3" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center px-2">
+                <h3 class="font-heading font-extrabold text-lg text-azulProfundo">Ignacio Núñez</h3>
+                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-verdeTeal/15 text-verdeTeal font-heading font-bold text-xs">
+                  Empleo Digno y Capacitación Laboral
+                </span>
+                <p class="text-xs text-tinta/75 mt-2.5 leading-relaxed">
+                  Diseña rutas de formación en oficios, bolsa de orientación y emprendimiento solidario.
+                </p>
+              </div>
+            </div>
+
+            <!-- Integrante 3: Camila Maldonado -->
+            <div class="polaroid-card -rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Camila Maldonado saluda desde Educación, Bienestar y Comunicación')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-verdeTeal/20 via-cremaCard to-ambar/25 border border-azulProfundo/10 mb-4 flex items-center justify-center p-3 relative" title="Haz clic para saludar a Camila">
+                <span class="monito-role-badge absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-azulProfundo text-maiz font-heading font-bold text-[10px] tracking-wide shadow-xs">
+                  Educación
+                </span>
+                <!-- Monito Ilustrado Animado SVG: Camila Maldonado -->
+                <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Personaje animado de Camila Maldonado">
+                  <circle cx="100" cy="102" r="82" fill="#2E7D6B" opacity="0.14" />
+                  <circle cx="100" cy="102" r="74" fill="none" stroke="#2E7D6B" stroke-width="1.8" stroke-dasharray="5 5" />
+                  <!-- Brote animado -->
+                  <g class="monito-leaf">
+                    <path d="M146 60c-8 1-13 6-14 14 8-1 13-6 14-14z" fill="#C85A32" />
+                  </g>
+                  <!-- Cuerpo y cabeza del monito -->
+                  <g class="monito-body-group">
+                    <!-- Brazo izquierdo que saluda -->
+                    <g class="monito-arm-wave">
+                      <path d="M64 128 Q44 106 48 84" fill="none" stroke="#2E7D6B" stroke-width="10" stroke-linecap="round" />
+                      <circle cx="48" cy="82" r="6" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2" />
+                    </g>
+                    <!-- Brazo derecho -->
+                    <path d="M136 128 Q154 138 152 154" fill="none" stroke="#2E7D6B" stroke-width="10" stroke-linecap="round" />
+                    <circle cx="152" cy="155" r="6" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2" />
+                    <!-- Torso -->
+                    <path d="M58 172c5-25 20-40 42-40s37 15 42 40" fill="#2E7D6B" />
+                    <circle cx="100" cy="144" r="5" fill="#E3A83B" />
+                    <!-- Cabeza -->
+                    <circle cx="100" cy="86" r="28" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.5" />
+                    <!-- Cabello -->
+                    <path d="M70 86c0-21 13-34 30-34s30 13 30 34c-6-9-16-13-30-13s-24 4-30 13z" fill="#C85A32" />
+                    <!-- Ojos con parpadeo -->
+                    <g class="monito-eye">
+                      <circle cx="89" cy="88" r="3.4" fill="#1F4E5F" />
+                      <circle cx="111" cy="88" r="3.4" fill="#1F4E5F" />
+                    </g>
+                    <!-- Mejillas y sonrisa -->
+                    <circle cx="82" cy="95" r="4" fill="#C85A32" opacity="0.35" />
+                    <circle cx="118" cy="95" r="4" fill="#C85A32" opacity="0.35" />
+                    <path d="M93 98 Q100 104 107 98" fill="none" stroke="#1F4E5F" stroke-width="2.3" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center px-2">
+                <h3 class="font-heading font-extrabold text-lg text-azulProfundo">Camila Maldonado</h3>
+                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-azulProfundo/15 text-azulProfundo font-heading font-bold text-xs">
+                  Educación, Bienestar y Comunicación
+                </span>
+                <p class="text-xs text-tinta/75 mt-2.5 leading-relaxed">
+                  Lidera los talleres educativos, educación nutricional y la arquitectura accesible de la red.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Red Comunitaria y Gestores Territoriales (Monitos Animados) -->
+        <div class="mb-14">
+          <div class="mb-7">
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-verdeTeal">Red en Territorio</span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo mt-1">
+              Líderes Comunitarios y Red Agroecológica
+            </h2>
+            <p class="text-sm text-tinta/75 mt-1">
+              Productores, talleristas y enlaces vecinales que sostienen el trabajo cotidiano en el huerto y las cocinas comunitarias.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Kerub Madrigal -->
+            <div class="polaroid-card monito-card-small rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Kerub Madrigal te da la bienvenida al Huerto Urbano y Semillas')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-verdeHoja/15 border border-azulProfundo/10 mb-3 flex items-center justify-center p-2 relative">
+                <span class="monito-role-badge absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-verdeHoja text-white font-heading font-bold text-[9px]">
+                  Huerto
+                </span>
+                <svg viewBox="0 0 160 160" class="w-full h-full" role="img" aria-label="Monito animado de Kerub Madrigal">
+                  <circle cx="80" cy="82" r="64" fill="#F3E5AB" opacity="0.65" />
+                  <g class="monito-leaf">
+                    <path d="M116 40c-7 1-12 6-13 13 7-1 12-6 13-13z" fill="#2E7D6B" />
+                  </g>
+                  <g class="monito-body-group">
+                    <g class="monito-arm-wave">
+                      <path d="M52 106 Q36 88 40 70" fill="none" stroke="#578E6C" stroke-width="8" stroke-linecap="round" />
+                      <circle cx="40" cy="68" r="5" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="1.8" />
+                    </g>
+                    <path d="M46 142c4-20 16-32 34-32s30 12 34 32" fill="#578E6C" />
+                    <circle cx="80" cy="70" r="22" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.2" />
+                    <path d="M57 68c2-15 11-24 23-24s21 9 23 24c-7-6-15-8-23-8s-16 2-23 8z" fill="#1F4E5F" />
+                    <g class="monito-eye">
+                      <circle cx="71" cy="72" r="2.8" fill="#1F4E5F" />
+                      <circle cx="89" cy="72" r="2.8" fill="#1F4E5F" />
+                    </g>
+                    <path d="M74 80 Q80 84 86 80" fill="none" stroke="#1F4E5F" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center">
+                <h3 class="font-heading font-bold text-base text-azulProfundo">Kerub Madrigal</h3>
+                <p class="text-xs font-semibold text-verdeTeal mt-0.5">Huerto Urbano y Semillas</p>
+              </div>
+            </div>
+
+            <!-- Alonso Palacios -->
+            <div class="polaroid-card monito-card-small -rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Alonso Palacios comparte saberes de Manejo Agroecológico')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-azulProfundo/10 border border-azulProfundo/10 mb-3 flex items-center justify-center p-2 relative">
+                <span class="monito-role-badge absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-azulProfundo text-maiz font-heading font-bold text-[9px]">
+                  Agroecología
+                </span>
+                <svg viewBox="0 0 160 160" class="w-full h-full" role="img" aria-label="Monito animado de Alonso Palacios">
+                  <circle cx="80" cy="82" r="64" fill="#2E7D6B" opacity="0.16" />
+                  <g class="monito-body-group">
+                    <g class="monito-arm-wave">
+                      <path d="M108 106 Q124 88 120 70" fill="none" stroke="#1F4E5F" stroke-width="8" stroke-linecap="round" />
+                      <circle cx="120" cy="68" r="5" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="1.8" />
+                    </g>
+                    <path d="M46 142c4-20 16-32 34-32s30 12 34 32" fill="#1F4E5F" />
+                    <circle cx="80" cy="70" r="22" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.2" />
+                    <path d="M57 67c2-15 11-24 23-24s21 9 23 24c-7-5-15-7-23-7s-16 2-23 7z" fill="#C85A32" />
+                    <g class="monito-eye">
+                      <circle cx="71" cy="72" r="2.8" fill="#1F4E5F" />
+                      <circle cx="89" cy="72" r="2.8" fill="#1F4E5F" />
+                    </g>
+                    <path d="M74 80 Q80 84 86 80" fill="none" stroke="#1F4E5F" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center">
+                <h3 class="font-heading font-bold text-base text-azulProfundo">Alonso Palacios</h3>
+                <p class="text-xs font-semibold text-verdeTeal mt-0.5">Manejo Agroecológico</p>
+              </div>
+            </div>
+
+            <!-- Damián Castellanos -->
+            <div class="polaroid-card monito-card-small rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Damián Castellanos impulsa Circuitos Cortos y Comercio Justo')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-terracota/12 border border-azulProfundo/10 mb-3 flex items-center justify-center p-2 relative">
+                <span class="monito-role-badge absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-terracota text-white font-heading font-bold text-[9px]">
+                  Comercio Justo
+                </span>
+                <svg viewBox="0 0 160 160" class="w-full h-full" role="img" aria-label="Monito animado de Damián Castellanos">
+                  <circle cx="80" cy="82" r="64" fill="#E3A83B" opacity="0.22" />
+                  <g class="monito-body-group">
+                    <g class="monito-arm-wave">
+                      <path d="M52 106 Q36 88 40 70" fill="none" stroke="#C85A32" stroke-width="8" stroke-linecap="round" />
+                      <circle cx="40" cy="68" r="5" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="1.8" />
+                    </g>
+                    <path d="M46 142c4-20 16-32 34-32s30 12 34 32" fill="#C85A32" />
+                    <circle cx="80" cy="70" r="22" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.2" />
+                    <path d="M57 67c2-15 11-24 23-24s21 9 23 24c-7-5-15-7-23-7s-16 2-23 7z" fill="#2E7D6B" />
+                    <g class="monito-eye">
+                      <circle cx="71" cy="72" r="2.8" fill="#1F4E5F" />
+                      <circle cx="89" cy="72" r="2.8" fill="#1F4E5F" />
+                    </g>
+                    <path d="M74 80 Q80 84 86 80" fill="none" stroke="#1F4E5F" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center">
+                <h3 class="font-heading font-bold text-base text-azulProfundo">Damián Castellanos</h3>
+                <p class="text-xs font-semibold text-verdeTeal mt-0.5">Circuitos Cortos y Comercio</p>
+              </div>
+            </div>
+
+            <!-- David Arrioja -->
+            <div class="polaroid-card monito-card-small -rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'David Arrioja coordina los Talleres de Oficios Locales')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-verdeTeal/12 border border-azulProfundo/10 mb-3 flex items-center justify-center p-2 relative">
+                <span class="monito-role-badge absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-ambar text-azulProfundo font-heading font-bold text-[9px]">
+                  Oficios
+                </span>
+                <svg viewBox="0 0 160 160" class="w-full h-full" role="img" aria-label="Monito animado de David Arrioja">
+                  <circle cx="80" cy="82" r="64" fill="#1F4E5F" opacity="0.14" />
+                  <g class="monito-body-group">
+                    <g class="monito-arm-wave">
+                      <path d="M108 106 Q124 88 120 70" fill="none" stroke="#2E7D6B" stroke-width="8" stroke-linecap="round" />
+                      <circle cx="120" cy="68" r="5" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="1.8" />
+                    </g>
+                    <path d="M46 142c4-20 16-32 34-32s30 12 34 32" fill="#2E7D6B" />
+                    <circle cx="80" cy="70" r="22" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.2" />
+                    <path d="M57 67c2-15 11-24 23-24s21 9 23 24c-7-5-15-7-23-7s-16 2-23 7z" fill="#1F4E5F" />
+                    <g class="monito-eye">
+                      <circle cx="71" cy="72" r="2.8" fill="#1F4E5F" />
+                      <circle cx="89" cy="72" r="2.8" fill="#1F4E5F" />
+                    </g>
+                    <path d="M74 80 Q80 84 86 80" fill="none" stroke="#1F4E5F" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center">
+                <h3 class="font-heading font-bold text-base text-azulProfundo">David Arrioja</h3>
+                <p class="text-xs font-semibold text-verdeTeal mt-0.5">Talleres de Oficios Locales</p>
+              </div>
+            </div>
+
+            <!-- Emanuel Vega -->
+            <div class="polaroid-card monito-card-small rotate-1">
+              <div onclick="triggerMonitoSaludo(this, 'Emanuel Vega te invita a las Cocinas Comunitarias')" class="monito-stage aspect-square rounded-xl overflow-hidden bg-ambar/20 border border-azulProfundo/10 mb-3 flex items-center justify-center p-2 relative">
+                <span class="monito-role-badge absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-verdeTeal text-white font-heading font-bold text-[9px]">
+                  Cocinas
+                </span>
+                <svg viewBox="0 0 160 160" class="w-full h-full" role="img" aria-label="Monito animado de Emanuel Vega">
+                  <circle cx="80" cy="82" r="64" fill="#C85A32" opacity="0.16" />
+                  <g class="monito-leaf">
+                    <path d="M44 46c6 0 11 5 12 11-6 0-11-5-12-11z" fill="#C85A32" />
+                  </g>
+                  <g class="monito-body-group">
+                    <g class="monito-arm-wave">
+                      <path d="M52 106 Q36 88 40 70" fill="none" stroke="#1F4E5F" stroke-width="8" stroke-linecap="round" />
+                      <circle cx="40" cy="68" r="5" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="1.8" />
+                    </g>
+                    <path d="M46 142c4-20 16-32 34-32s30 12 34 32" fill="#1F4E5F" />
+                    <circle cx="80" cy="70" r="22" fill="#F3E5AB" stroke="#1F4E5F" stroke-width="2.2" />
+                    <path d="M57 67c2-15 11-24 23-24s21 9 23 24c-7-5-15-7-23-7s-16 2-23 7z" fill="#578E6C" />
+                    <g class="monito-eye">
+                      <circle cx="71" cy="72" r="2.8" fill="#1F4E5F" />
+                      <circle cx="89" cy="72" r="2.8" fill="#1F4E5F" />
+                    </g>
+                    <path d="M74 80 Q80 84 86 80" fill="none" stroke="#1F4E5F" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="text-center">
+                <h3 class="font-heading font-bold text-base text-azulProfundo">Emanuel Vega</h3>
+                <p class="text-xs font-semibold text-verdeTeal mt-0.5">Cocinas Comunitarias</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historias y Avances Comunitarios (Subsección de Arquitectura del Sitio) -->
+        <div class="bg-white rounded-3xl border border-azulProfundo/15 p-6 sm:p-10 shadow-editorial">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-heading font-bold uppercase tracking-widest text-terracota">Historias y Transparencia</span>
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo mt-1">
+                Avances que Transforman Realidades
+              </h2>
+            </div>
+            <button onclick="navigateTo('encontrarnos', 'formulario')" class="self-start md:self-auto px-5 py-2.5 rounded-full bg-verdeTeal hover:bg-azulProfundo text-white font-heading font-bold text-xs sm:text-sm transition-colors">
+              Compartir tu historia o sumarte
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <blockquote class="bg-cremaCard rounded-2xl p-6 border border-azulProfundo/10">
+              <p class="text-sm sm:text-base text-tinta/90 italic leading-relaxed">
+                “Gracias al taller de conservación de alimentos y la red de distribución local, hoy cuatro vecinas organizamos nuestra cooperativa de conservas artesanales con ingresos estables cada semana.”
+              </p>
+              <footer class="mt-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-terracota text-white font-heading font-bold flex items-center justify-center text-sm">
+                  MR
+                </div>
+                <div>
+                  <div class="font-heading font-bold text-sm text-azulProfundo">María Elena Ríos</div>
+                  <div class="text-xs text-tinta/70">Participante · Eje de Transformación y Valor Agregado</div>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="bg-cremaCard rounded-2xl p-6 border border-azulProfundo/10">
+              <p class="text-sm sm:text-base text-tinta/90 italic leading-relaxed">
+                “En la bolsa de orientación encontré acompañamiento para certificar mi oficio eléctrico y vincularme con hogares y comercios de la zona sin intermediarios.”
+              </p>
+              <footer class="mt-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-azulProfundo text-maiz font-heading font-bold flex items-center justify-center text-sm">
+                  JG
+                </div>
+                <div>
+                  <div class="font-heading font-bold text-sm text-azulProfundo">Jorge Guzmán</div>
+                  <div class="text-xs text-tinta/70">Egresado · Programa de Empleo Digno y Oficios</div>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PÁGINA 4: CÓMO ENCONTRARNOS (UVM, MAPA, REDES, QR Y FORMULARIO)
+    ======================================================== -->
+    <section id="page-encontrarnos" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Encabezado -->
+        <div class="bg-cremaCard border border-azulProfundo/15 rounded-3xl p-6 sm:p-10 mb-10 shadow-editorial">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-terracota/15 text-terracota font-heading font-bold text-xs uppercase tracking-wider mb-3">
+            Puntos de Encuentro y Contacto
+          </span>
+          <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-azulProfundo">
+            Dónde Encontrarnos y Cómo Participar
+          </h1>
+          <p class="text-base text-tinta/80 mt-2 max-w-3xl">
+            Acércate a nuestros espacios físicos dentro del campus UVM, conéctate a través de nuestras redes comunitarias o regístrate directamente para recibir orientación o sumarte como voluntario.
+          </p>
+        </div>
+
+        <!-- Grid Superior: En UVM + Mapa Interactivo del Campus -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          <!-- Columna Izquierda: Sedes en UVM y Horarios -->
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="font-heading font-extrabold text-2xl text-azulProfundo flex items-center gap-2">
+              <span class="w-2.5 h-7 rounded-full bg-terracota inline-block"></span>
+              <span>En Campus UVM</span>
+            </h2>
+
+            <!-- Ubicación 1 -->
+            <button onclick="selectCampusSpot('oficina')" id="spot-card-oficina" class="w-full text-left bg-white p-5 rounded-2xl border-2 border-azulProfundo shadow-editorial transition-all">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-terracota/15 text-terracota flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-base text-azulProfundo">Oficina de Vinculación Social - UVM</h3>
+                  <p class="text-sm text-tinta/80 mt-0.5">Av. Central S/N, Local 102</p>
+                  <span class="inline-block mt-1.5 text-xs font-semibold text-terracota">Orientación personalizada y bolsa de empleo</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Ubicación 2 -->
+            <button onclick="selectCampusSpot('auditorio')" id="spot-card-auditorio" class="w-full text-left bg-white p-5 rounded-2xl border border-azulProfundo/15 hover:border-azulProfundo/50 shadow-editorial transition-all">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-azulProfundo/15 text-azulProfundo flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-base text-azulProfundo">Auditorio Principal - Eventos</h3>
+                  <p class="text-sm text-tinta/80 mt-0.5">Capacidad: 300 personas</p>
+                  <span class="inline-block mt-1.5 text-xs font-semibold text-azulProfundo">Asambleas comunitarias, ferias de empleo y foros</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Ubicación 3 -->
+            <button onclick="selectCampusSpot('huerto')" id="spot-card-huerto" class="w-full text-left bg-white p-5 rounded-2xl border border-azulProfundo/15 hover:border-azulProfundo/50 shadow-editorial transition-all">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-verdeHoja/20 text-verdeHoja flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20v-8m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-base text-azulProfundo">Huerto Urbano UVM</h3>
+                  <p class="text-sm text-tinta/80 mt-0.5">Zona Agroecológica Sur · Abierto a la comunidad</p>
+                  <span class="inline-block mt-1.5 text-xs font-semibold text-verdeTeal">Talleres de cultivo, cosecha colectiva y banco de semillas</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Tabla de Horarios de Atención -->
+            <div class="bg-maiz/55 border border-ambar/40 rounded-2xl p-5">
+              <h3 class="font-heading font-extrabold text-sm text-azulProfundo uppercase tracking-wider mb-3 flex items-center gap-2">
+                <svg class="w-4 h-4 text-terracota" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Horarios de Atención</span>
+              </h3>
+              <div class="divide-y divide-azulProfundo/15 text-sm">
+                <div class="py-2 flex justify-between">
+                  <span class="font-semibold text-azulProfundo">Oficina de Vinculación:</span>
+                  <span class="font-bold text-tinta">Lunes a Viernes · 9:00 - 17:00</span>
+                </div>
+                <div class="py-2 flex justify-between">
+                  <span class="font-semibold text-azulProfundo">Huerto Urbano UVM:</span>
+                  <span class="font-bold text-tinta">Lunes a Viernes · 9:00 - 17:00</span>
+                </div>
+                <div class="py-2 flex justify-between">
+                  <span class="font-semibold text-azulProfundo">Talleres y Orientación:</span>
+                  <span class="font-bold text-tinta">Lunes a Viernes · 9:00 - 17:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Mapa Ilustrativo Interactivo del Campus UVM -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl border border-azulProfundo/15 p-5 sm:p-6 shadow-editorial h-full flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-heading font-bold text-lg text-azulProfundo">Mapa Interactivo del Campus UVM</h3>
+                  <p class="text-xs text-tinta/70">Haz clic en cualquier punto del plano para ver cómo llegar</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-verdeTeal/15 text-verdeTeal font-heading font-bold text-xs">
+                  Plano UVM
+                </span>
+              </div>
+
+              <!-- SVG Mapa del Campus -->
+              <div class="relative bg-[#EDF4EC] rounded-2xl border border-azulProfundo/15 overflow-hidden p-3">
+                <svg viewBox="0 0 600 340" class="w-full h-auto rounded-xl">
+                  <!-- Áreas verdes -->
+                  <rect width="600" height="340" fill="#E6F0E4" />
+                  <path d="M0 260 Q180 230 340 270 T600 250 L600 340 L0 340 Z" fill="#D2E5CE" />
+
+                  <!-- Vialidades principales -->
+                  <rect x="0" y="155" width="600" height="26" fill="#CBD5D8" />
+                  <rect x="275" y="0" width="24" height="340" fill="#CBD5D8" />
+                  <text x="20" y="172" font-family="Open Sans, sans-serif" font-size="10" font-weight="bold" fill="#4A5D63">AV. CENTRAL S/N (ACCESO PRINCIPAL)</text>
+
+                  <!-- Edificio Vinculación Social -->
+                  <rect x="65" y="55" width="165" height="78" rx="10" fill="#FFFFFF" stroke="#1F4E5F" stroke-width="2" />
+                  <text x="147" y="90" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="bold" fill="#1F4E5F">VINCULACIÓN SOCIAL</text>
+                  <text x="147" y="106" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="9" fill="#52666C">Local 102 · Planta Baja</text>
+
+                  <!-- Auditorio Principal -->
+                  <rect x="355" y="45" width="190" height="88" rx="12" fill="#FFFFFF" stroke="#1F4E5F" stroke-width="2" />
+                  <text x="450" y="84" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="bold" fill="#1F4E5F">AUDITORIO PRINCIPAL</text>
+                  <text x="450" y="100" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="9" fill="#52666C">Capacidad: 300 personas</text>
+
+                  <!-- Huerto Urbano UVM -->
+                  <rect x="340" y="205" width="215" height="105" rx="14" fill="#B7D7B2" stroke="#2E7D6B" stroke-width="2" stroke-dasharray="5,3" />
+                  <line x1="365" y1="235" x2="530" y2="235" stroke="#578E6C" stroke-width="4" stroke-linecap="round" />
+                  <line x1="365" y1="255" x2="530" y2="255" stroke="#578E6C" stroke-width="4" stroke-linecap="round" />
+                  <line x1="365" y1="275" x2="530" y2="275" stroke="#578E6C" stroke-width="4" stroke-linecap="round" />
+                  <text x="447" y="298" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="bold" fill="#1F4E5F">HUERTO URBANO UVM</text>
+
+                  <!-- Plaza Comunitaria -->
+                  <circle cx="150" cy="255" r="45" fill="#F3E5AB" stroke="#E3A83B" stroke-width="2" />
+                  <text x="150" y="253" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="bold" fill="#1F4E5F">PLAZA DE</text>
+                  <text x="150" y="265" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="bold" fill="#1F4E5F">TRUEQUE</text>
+
+                  <!-- Marcador 1: Oficina -->
+                  <g onclick="selectCampusSpot('oficina')" class="cursor-pointer map-pin" id="pin-oficina">
+                    <circle cx="147" cy="48" r="15" fill="#C85A32" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text x="147" y="53" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF">1</text>
+                  </g>
+
+                  <!-- Marcador 2: Auditorio -->
+                  <g onclick="selectCampusSpot('auditorio')" class="cursor-pointer map-pin" id="pin-auditorio">
+                    <circle cx="450" cy="38" r="15" fill="#1F4E5F" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text x="450" y="43" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF">2</text>
+                  </g>
+
+                  <!-- Marcador 3: Huerto -->
+                  <g onclick="selectCampusSpot('huerto')" class="cursor-pointer map-pin" id="pin-huerto">
+                    <circle cx="447" cy="200" r="15" fill="#2E7D6B" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text x="447" y="205" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF">3</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Panel de detalle dinámico del punto seleccionado -->
+              <div id="campus-spot-detail" class="mt-4 bg-cremaCard rounded-2xl p-4 border border-azulProfundo/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-heading font-bold uppercase text-terracota">Punto Seleccionado #1</span>
+                  <h4 id="detail-spot-title" class="font-heading font-bold text-base text-azulProfundo">Oficina de Vinculación Social - UVM</h4>
+                  <p id="detail-spot-desc" class="text-xs sm:text-sm text-tinta/80 mt-0.5">
+                    Ubicada en Av. Central S/N, Local 102. Aquí brindamos atención directa para bolsa de empleo, becas y registro de aliados.
+                  </p>
+                </div>
+                <button onclick="document.getElementById('formulario').scrollIntoView({behavior: 'smooth'})" class="shrink-0 px-4 py-2 rounded-xl bg-azulProfundo text-white font-heading font-bold text-xs hover:bg-terracota transition-colors">
+                  Agendar visita
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Inferior: Redes Sociales + QR Interactivo + Formulario Funcional -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Columna Redes Sociales y QR -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-azulProfundo/15 p-6 sm:p-8 shadow-editorial space-y-6">
+            <div>
+              <span class="text-xs font-heading font-bold uppercase tracking-widest text-verdeTeal">Comunidad Digital</span>
+              <h2 class="font-heading font-extrabold text-2xl text-azulProfundo mt-1">
+                En Redes Sociales
+              </h2>
+              <p class="text-sm text-tinta/75 mt-1">
+                Sigue nuestras convocatorias semanales, ferias de productores y talleres abiertos:
+              </p>
+            </div>
+
+            <!-- Lista de canales oficiales del moodboard -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cremaCard border border-azulProfundo/10">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-azulProfundo text-white font-heading font-bold flex items-center justify-center text-sm">f</span>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-azulProfundo">/SoberaniaAlimentariaUVM</p>
+                    <p class="text-xs text-tinta/65">Facebook · Eventos y convocatorias</p>
+                  </div>
+                </div>
+                <button onclick="copyHandle('/SoberaniaAlimentariaUVM')" class="text-xs font-heading font-bold text-terracota hover:underline px-2 py-1">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cremaCard border border-azulProfundo/10">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-terracota text-white font-heading font-bold flex items-center justify-center text-sm">IG</span>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-azulProfundo">@SoberaniaUVM_Oficial</p>
+                    <p class="text-xs text-tinta/65">Instagram · Crónicas del huerto y talleres</p>
+                  </div>
+                </div>
+                <button onclick="copyHandle('@SoberaniaUVM_Oficial')" class="text-xs font-heading font-bold text-terracota hover:underline px-2 py-1">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cremaCard border border-azulProfundo/10">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-tinta text-white font-heading font-bold flex items-center justify-center text-sm">X</span>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-azulProfundo">@RedSoberaniaUVM</p>
+                    <p class="text-xs text-tinta/65">X · Avisos rápidos y red solidaria</p>
+                  </div>
+                </div>
+                <button onclick="copyHandle('@RedSoberaniaUVM')" class="text-xs font-heading font-bold text-terracota hover:underline px-2 py-1">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cremaCard border border-azulProfundo/10">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-verdeTeal text-white font-heading font-bold flex items-center justify-center text-sm">YT</span>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-azulProfundo">/UVMAlimenta</p>
+                    <p class="text-xs text-tinta/65">YouTube · Cápsulas educativas y recetas</p>
+                  </div>
+                </div>
+                <button onclick="copyHandle('/UVMAlimenta')" class="text-xs font-heading font-bold text-terracota hover:underline px-2 py-1">
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <!-- Código QR Interactivo ("Escanéanos") -->
+            <div class="bg-maiz/50 border border-ambar/50 rounded-2xl p-5 flex items-center gap-5">
+              <div onclick="showToast('Enlace comunitario copiado: redsolidaria-uvm.org/ods1')" title="Haz clic para simular escaneo" class="cursor-pointer bg-white p-2.5 rounded-xl border-2 border-azulProfundo shadow-sm shrink-0 hover:scale-105 transition-transform">
+                <!-- SVG QR Estilizado Nítido -->
+                <svg class="w-20 h-20 text-azulProfundo" viewBox="0 0 100 100" fill="currentColor">
+                  <rect x="10" y="10" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="18" y="18" width="10" height="10" rx="1"/>
+                  <rect x="64" y="10" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="72" y="18" width="10" height="10" rx="1"/>
+                  <rect x="10" y="64" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="18" y="72" width="10" height="10" rx="1"/>
+                  <rect x="44" y="12" width="8" height="8"/>
+                  <rect x="44" y="28" width="8" height="16"/>
+                  <rect x="12" y="44" width="16" height="8"/>
+                  <rect x="36" y="48" width="12" height="12" fill="#C85A32"/>
+                  <rect x="56" y="44" width="14" height="8"/>
+                  <rect x="78" y="44" width="12" height="16"/>
+                  <rect x="44" y="68" width="10" height="22"/>
+                  <rect x="62" y="64" width="12" height="12"/>
+                  <rect x="78" y="78" width="12" height="12"/>
+                </svg>
+              </div>
+              <div>
+                <span class="font-heading font-extrabold text-sm text-azulProfundo uppercase tracking-wider">Escanéanos</span>
+                <p class="text-xs text-tinta/85 mt-1 leading-relaxed">
+                  Escanea o haz clic en el código central para abrir el directorio rápido de recursos y link-in-bio comunitario.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Formulario Funcional: Súmate o Solicita Orientación -->
+          <div id="formulario" class="lg:col-span-7 bg-white rounded-3xl border border-azulProfundo/15 p-6 sm:p-10 shadow-editorial scroll-mt-24">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-azulProfundo/10 text-azulProfundo font-heading font-bold text-xs uppercase tracking-wider mb-2">
+              Conexión Directa
+            </span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-azulProfundo">
+              Súmate o Solicita Orientación
+            </h2>
+            <p class="text-sm text-tinta/75 mt-1.5 mb-6">
+              Selecciona cómo deseas participar. Nuestro equipo responde en menos de 24 horas hábiles de forma cercana y confidencial.
+            </p>
+
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+              <!-- Selector visual de Perfil (Flujo Usuario Nuevo vs Voluntario/Aliado) -->
+              <div>
+                <label class="block font-heading font-bold text-xs uppercase tracking-wider text-azulProfundo mb-2">
+                  1. ¿Cuál es tu propósito principal?
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="rol" value="Busco apoyo u orientación" checked class="peer sr-only" />
+                    <div class="p-4 rounded-2xl border-2 border-azulProfundo/15 peer-checked:border-terracota peer-checked:bg-terracota/5 transition-all">
+                      <span class="block font-heading font-bold text-sm text-azulProfundo">Busco apoyo u orientación</span>
+                      <span class="block text-xs text-tinta/70 mt-0.5">Empleo, capacitación, becas o red alimentaria</span>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="rol" value="Quiero ser voluntario o aliado" class="peer sr-only" />
+                    <div class="p-4 rounded-2xl border-2 border-azulProfundo/15 peer-checked:border-verdeTeal peer-checked:bg-verdeTeal/5 transition-all">
+                      <span class="block font-heading font-bold text-sm text-azulProfundo">Quiero ser voluntario o aliado</span>
+                      <span class="block text-xs text-tinta/70 mt-0.5">Aportar tiempo, talleres, huerto o alianzas</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nombre" class="block font-heading font-bold text-xs text-azulProfundo mb-1.5">Nombre completo *</label>
+                  <input type="text" id="nombre" required placeholder="Ej. Ana Sofía Morales" class="w-full px-4 py-3 rounded-xl bg-crema border border-azulProfundo/20 text-sm focus:outline-none focus:border-azulProfundo" />
+                </div>
+                <div>
+                  <label for="contacto" class="block font-heading font-bold text-xs text-azulProfundo mb-1.5">Correo o teléfono de contacto *</label>
+                  <input type="text" id="contacto" required placeholder="Ej. correo@ejemplo.com / 55 1234 5678" class="w-full px-4 py-3 rounded-xl bg-crema border border-azulProfundo/20 text-sm focus:outline-none focus:border-azulProfundo" />
+                </div>
+              </div>
+
+              <div>
+                <label for="eje" class="block font-heading font-bold text-xs text-azulProfundo mb-1.5">Área de interés</label>
+                <select id="eje" class="w-full px-4 py-3 rounded-xl bg-crema border border-azulProfundo/20 text-sm focus:outline-none focus:border-azulProfundo">
+                  <option value="Empleo Digno y Capacitación Laboral">Empleo Digno y Capacitación Laboral</option>
+                  <option value="Educación, Becas y Salud Preventiva">Educación, Becas y Salud Preventiva</option>
+                  <option value="Huerto Urbano y Soberanía Alimentaria">Huerto Urbano y Soberanía Alimentaria</option>
+                  <option value="Cocinas Comunitarias y Distribución Local">Cocinas Comunitarias y Distribución Local</option>
+                  <option value="Voluntariado General o Alianza Institucional">Voluntariado General o Alianza Institucional</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block font-heading font-bold text-xs text-azulProfundo mb-1.5">Cuéntanos brevemente cómo podemos acompañarte o colaborar</label>
+                <textarea id="mensaje" rows="3" placeholder="Escribe tu mensaje aquí..." class="w-full px-4 py-3 rounded-xl bg-crema border border-azulProfundo/20 text-sm focus:outline-none focus:border-azulProfundo"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-terracota hover:bg-[#b04c27] text-white font-heading font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-md transition-all">
+                <span>Enviar solicitud a la red</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Mensaje de Confirmación Inmediata -->
+            <div id="form-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-verdeTeal/12 border-2 border-verdeTeal text-azulProfundo">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-verdeTeal text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading font-extrabold text-lg text-azulProfundo">¡Registro recibido con éxito!</h3>
+                  <p id="confirmation-text" class="text-sm text-tinta/90 mt-1 leading-relaxed"></p>
+                  <button onclick="resetContactForm()" class="mt-3 text-xs font-heading font-bold text-terracota hover:underline">
+                    Enviar otra solicitud
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL DE INSCRIPCIÓN RÁPIDA A PROGRAMAS (SIN ALERT/CONFIRM)
+  ========================================================== -->
+  <div id="program-modal" class="hidden fixed inset-0 z-50 bg-azulProfundo/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-crema rounded-3xl border border-azulProfundo/20 max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeSlideIn_0.25s_ease]">
+      <button onclick="closeProgramModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white border border-azulProfundo/15 text-azulProfundo flex items-center justify-center hover:bg-terracota hover:text-white transition-colors">
+        ✕
+      </button>
+
+      <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-maiz text-azulProfundo font-heading font-bold text-xs uppercase">
+        Categoría
+      </span>
+      <h3 id="modal-title" class="font-heading font-extrabold text-xl sm:text-2xl text-azulProfundo mt-2">
+        Nombre del Programa
+      </h3>
+      <p id="modal-desc" class="text-sm text-tinta/80 mt-2 leading-relaxed">
+        Descripción del programa.
+      </p>
+
+      <form onsubmit="submitModalRegistration(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block font-heading font-bold text-xs text-azulProfundo mb-1">Tu nombre completo *</label>
+          <input type="text" id="modal-user-name" required placeholder="Nombre y apellido" class="w-full px-4 py-2.5 rounded-xl bg-white border border-azulProfundo/20 text-sm focus:outline-none focus:border-azulProfundo" />
+        </div>
+        <div>
+          <label class="block font-heading font-bold text-xs text-azulProfundo mb-1">Correo electrónico o WhatsApp *</label>
+          <input type="text" id="modal-user-contact" required placeholder="Para enviarte horarios y ubicación" class="w-full px-4 py-2.5 rounded-xl bg-white border border-azulProfundo/20 text-sm focus:outline-none focus:border-azulProfundo" />
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeProgramModal()" class="px-5 py-2.5 rounded-full text-xs font-heading font-bold text-tinta/75 hover:bg-azulProfundo/10">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-terracota hover:bg-[#b04c27] text-white font-heading font-bold text-xs sm:text-sm shadow">
+            Confirmar inscripción
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST DE NOTIFICACIÓN FLOTANTE
+  ========================================================== -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-azulProfundo text-white px-5 py-3.5 rounded-2xl shadow-xl border border-maiz/30 flex items-center gap-3 max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-maiz shrink-0"></span>
+    <span id="toast-message" class="text-xs sm:text-sm font-semibold">Acción completada</span>
+  </div>
+
+  <!-- =========================================================
+       PIE DE PÁGINA COMPLETO EN TODAS LAS VISTAS
+  ========================================================== -->
+  <footer class="bg-maiz/55 border-t border-azulProfundo/15 text-azulProfundo mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-azulProfundo/15">
+        <!-- Columna 1: Identidad -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-azulProfundo text-maiz flex items-center justify-center font-heading font-extrabold">
+              1
+            </div>
+            <span class="font-heading font-extrabold text-lg text-azulProfundo">
+              Fin de la Pobreza · Red Comunitaria
+            </span>
+          </div>
+          <p class="text-sm text-tinta/80 leading-relaxed">
+            Dignidad, oportunidades laborales, educación y soberanía alimentaria comunitaria. Un proyecto colaborativo orientado al cumplimiento del Objetivo de Desarrollo Sostenible 1.
+          </p>
+          <p class="text-xs font-semibold text-verdeTeal">
+            Equipo: Allison Vizcaíno · Ignacio Núñez · Camila Maldonado
+          </p>
+        </div>
+
+        <!-- Columna 2: Navegación Rápida -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="font-heading font-extrabold text-xs uppercase tracking-wider text-azulProfundo">Secciones del Sitio</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('inicio')" class="hover:text-terracota font-semibold">Inicio</button></li>
+            <li><button onclick="navigateTo('desarrollo')" class="hover:text-terracota font-semibold">Desarrollo y Programas</button></li>
+            <li><button onclick="navigateTo('quienes')" class="hover:text-terracota font-semibold">Quiénes somos</button></li>
+            <li><button onclick="navigateTo('encontrarnos')" class="hover:text-terracota font-semibold">Cómo encontrarnos</button></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Puntos de Apoyo y Contacto -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="font-heading font-extrabold text-xs uppercase tracking-wider text-azulProfundo">Puntos de Apoyo UVM</h4>
+          <p class="text-sm text-tinta/85">Oficina de Vinculación Social · Av. Central S/N, Local 102</p>
+          <p class="text-sm text-tinta/85">Huerto Urbano UVM · Lunes a Viernes 9:00 - 17:00</p>
+          <div class="pt-2 flex flex-wrap gap-2 text-xs font-heading font-bold">
+            <span class="px-3 py-1 rounded-full bg-white/80 text-azulProfundo">@SoberaniaUVM_Oficial</span>
+            <span class="px-3 py-1 rounded-full bg-white/80 text-azulProfundo">/UVMAlimenta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-tinta/75">
+        <p>© 2026 Fin de la Pobreza: Dignidad, Oportunidades y Red Comunitaria (ODS 1). Todos los derechos reservados.</p>
+        <p class="font-semibold text-azulProfundo">Diseño humano, accesible y solidario.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LÓGICA INTERACTIVA (NAVEGACIÓN SPA, FILTROS, MAPA Y FORMULARIOS)
+  ========================================================== -->
+  <script>
+    // 1. Datos de Programas y Oportunidades (Página 2: Desarrollo)
+    const programsData = [
+      {
+        id: 1,
+        title: 'Bolsa de Empleo Digno y Oficios Locales',
+        category: 'Empleo Digno',
+        schedule: 'Martes y Jueves · 10:00 - 13:00',
+        location: 'Oficina de Vinculación Social UVM',
+        badgeColor: 'bg-azulProfundo text-white',
+        description: 'Vinculación laboral sin intermediarios, certificación en oficios técnicos y asesoría para contratos justos.'
+      },
+      {
+        id: 2,
+        title: 'Incubadora de Emprendimiento Solidario',
+        category: 'Empleo Digno',
+        schedule: 'Miércoles · 15:00 - 17:00',
+        location: 'Local 102 · Campus UVM',
+        badgeColor: 'bg-azulProfundo text-white',
+        description: 'Acompañamiento en costos, finanzas básicas y comercialización en circuitos cortos para pequeños negocios familiares.'
+      },
+      {
+        id: 3,
+        title: 'Talleres de Educación Nutricional y Conservas',
+        category: 'Educación y Bienestar',
+        schedule: 'Viernes · 11:00 - 14:00',
+        location: 'Cocina Comunitaria / Huerto UVM',
+        badgeColor: 'bg-verdeTeal text-white',
+        description: 'Aprovechamiento de alimentos de temporada, técnicas de conservación y preparación saludable accesible.'
+      },
+      {
+        id: 4,
+        title: 'Becas, Alfabetización Digital y Protección Social',
+        category: 'Educación y Bienestar',
+        schedule: 'Lunes a Viernes · 9:00 - 16:00',
+        location: 'Oficina de Vinculación Social UVM',
+        badgeColor: 'bg-verdeTeal text-white',
+        description: 'Orientación para acceder a becas educativas, trámites de salud preventiva y herramientas digitales esenciales.'
+      },
+      {
+        id: 5,
+        title: 'Escuela Agroecológica y Banco de Semillas',
+        category: 'Red Solidaria',
+        schedule: 'Sábados · 9:00 - 12:30',
+        location: 'Huerto Urbano UVM',
+        badgeColor: 'bg-terracota text-white',
+        description: 'Aprendizaje colectivo sobre cultivo urbano, composta, intercambio de semillas criollas y cosecha compartida.'
+      },
+      {
+        id: 6,
+        title: 'Red de Canastas Solidarias y Trueque Local',
+        category: 'Red Solidaria',
+        schedule: 'Jueves · 12:00 - 16:00',
+        location: 'Plaza Comunitaria UVM',
+        badgeColor: 'bg-terracota text-white',
+        description: 'Distribución directa entre productores locales y familias de la comunidad a precios justos y solidarios.'
+      }
+    ];
+
+    // 2. Datos de Valores (Página 1: Inicio)
+    const valoresData = {
+      empatia: {
+        title: 'Empatía y Escucha Activa',
+        desc: 'Reconocemos las realidades y saberes de cada familia antes de proponer soluciones, construyendo rutas personalizadas de acompañamiento.',
+        stat: '+320',
+        statLabel: 'Familias acompañadas'
+      },
+      dignidad: {
+        title: 'Dignidad Humana sin Estigmas',
+        desc: 'Toda persona merece oportunidades reales de desarrollo laboral y educativo tratada como protagonista de su propio bienestar, nunca como cifra.',
+        stat: '100%',
+        statLabel: 'Atención respetuosa y gratuita'
+      },
+      solidaridad: {
+        title: 'Solidaridad y Apoyo Mutuo',
+        desc: 'Conectamos productores locales, estudiantes, voluntarios y vecinos en redes horizontales donde todos aportan y todos se fortalecen.',
+        stat: '45',
+        statLabel: 'Aliados y colectivos activos'
+      },
+      esperanza: {
+        title: 'Esperanza Activa y Sostenible',
+        desc: 'Combinamos soluciones inmediatas de alimentación y orientación con formación de largo plazo para romper ciclos de vulnerabilidad.',
+        stat: '18',
+        statLabel: 'Talleres y programas vigentes'
+      }
+    };
+
+    // 3. Datos de Ubicaciones del Campus UVM (Página 4: Cómo encontrarnos)
+    const campusSpots = {
+      oficina: {
+        tag: 'Punto Seleccionado #1',
+        title: 'Oficina de Vinculación Social - UVM',
+        desc: 'Ubicada en Av. Central S/N, Local 102. Aquí brindamos atención directa para bolsa de empleo, becas y registro de aliados.'
+      },
+      auditorio: {
+        tag: 'Punto Seleccionado #2',
+        title: 'Auditorio Principal - Eventos (Capacidad: 300)',
+        desc: 'Sede de nuestras asambleas comunitarias, ferias de empleo digno, encuentros de economía social y foros abiertos.'
+      },
+      huerto: {
+        tag: 'Punto Seleccionado #3',
+        title: 'Huerto Urbano UVM - Zona Agroecológica',
+        desc: 'Espacio vivo de cultivo colectivo, resguardo de semillas criollas, talleres prácticos y distribución en circuitos cortos.'
+      }
+    };
+
+    // Navegación fluida SPA entre las 4 páginas
+    function navigateTo(pageId, scrollTargetId = null, filterCategory = null) {
+      // Ocultar todas las vistas
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Mostrar vista seleccionada
+      const targetSection = document.getElementById(`page-${pageId}`);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      // Actualizar estado activo en navegación (Desktop y Móvil)
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Aplicar filtro si se navegó desde un pilar específico
+      if (filterCategory) {
+        filterPrograms(filterCategory);
+      }
+
+      // Desplazamiento suave
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Menú móvil
+    function toggleMobileMenu(forceState = null) {
+      const menu = document.getElementById('mobile-menu');
+      if (forceState === false) {
+        menu.classList.add('hidden');
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // Selector interactivo de valores en Inicio
+    function selectValor(key) {
+      const data = valoresData[key];
+      if (!data) return;
+
+      document.getElementById('valor-title').textContent = data.title;
+      document.getElementById('valor-desc').textContent = data.desc;
+      document.getElementById('valor-stat').textContent = data.stat;
+      document.getElementById('valor-stat-label').textContent = data.statLabel;
+
+      document.querySelectorAll('.valor-pill').forEach(btn => {
+        if (btn.dataset.valor === key) {
+          btn.classList.remove('bg-white/10', 'text-white');
+          btn.classList.add('bg-maiz', 'text-azulProfundo');
+        } else {
+          btn.classList.remove('bg-maiz', 'text-azulProfundo');
+          btn.classList.add('bg-white/10', 'text-white');
+        }
+      });
+    }
+
+    // Renderizado y filtrado de Programas en Desarrollo
+    function renderPrograms(category = 'Todos') {
+      const grid = document.getElementById('programs-grid');
+      if (!grid) return;
+
+      const filtered = category === 'Todos'
+        ? programsData
+        : programsData.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(prog => `
+        <article class="bg-white rounded-2xl border border-azulProfundo/15 p-6 shadow-editorial flex flex-col justify-between hover:border-azulProfundo/40 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-heading font-bold ${prog.badgeColor}">
+                ${prog.category}
+              </span>
+              <span class="text-xs font-semibold text-verdeTeal">Cupo abierto</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-azulProfundo leading-snug">
+              ${prog.title}
+            </h3>
+            <p class="text-sm text-tinta/80 mt-2.5 leading-relaxed">
+              ${prog.description}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-azulProfundo/10 space-y-3">
+            <div class="text-xs text-tinta/75 space-y-1">
+              <p><strong class="text-azulProfundo">Horario:</strong> ${prog.schedule}</p>
+              <p><strong class="text-azulProfundo">Sede:</strong> ${prog.location}</p>
+            </div>
+            <button onclick="openProgramModal(${prog.id})" class="w-full py-2.5 px-4 rounded-xl bg-cremaCard hover:bg-terracota text-azulProfundo hover:text-white border border-azulProfundo/15 font-heading font-bold text-xs sm:text-sm transition-colors">
+              Inscribirme o pedir información →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterPrograms(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-white', 'text-azulProfundo', 'border', 'border-azulProfundo/15');
+          btn.classList.add('bg-azulProfundo', 'text-white');
+        } else {
+          btn.classList.remove('bg-azulProfundo', 'text-white');
+          btn.classList.add('bg-white', 'text-azulProfundo', 'border', 'border-azulProfundo/15');
+        }
+      });
+      renderPrograms(category);
+    }
+
+    // Modal de inscripción a programas
+    function openProgramModal(programId) {
+      const prog = programsData.find(p => p.id === programId);
+      if (!prog) return;
+
+      document.getElementById('modal-category').textContent = prog.category;
+      document.getElementById('modal-title').textContent = prog.title;
+      document.getElementById('modal-desc').textContent = `${prog.description} (${prog.schedule} · ${prog.location}).`;
+      document.getElementById('program-modal').classList.remove('hidden');
+    }
+
+    function closeProgramModal() {
+      document.getElementById('program-modal').classList.add('hidden');
+    }
+
+    function submitModalRegistration(e) {
+      e.preventDefault();
+      const name = document.getElementById('modal-user-name').value.trim();
+      const title = document.getElementById('modal-title').textContent;
+      closeProgramModal();
+      e.target.reset();
+      showToast(`¡Gracias ${name}! Tu pre-registro a "${title}" fue confirmado.`);
+    }
+
+    // Mapa interactivo del Campus UVM
+    function selectCampusSpot(spotKey) {
+      const spot = campusSpots[spotKey];
+      if (!spot) return;
+
+      document.querySelector('#campus-spot-detail span').textContent = spot.tag;
+      document.getElementById('detail-spot-title').textContent = spot.title;
+      document.getElementById('detail-spot-desc').textContent = spot.desc;
+
+      ['oficina', 'auditorio', 'huerto'].forEach(key => {
+        const card = document.getElementById(`spot-card-${key}`);
+        const pin = document.getElementById(`pin-${key}`);
+        if (key === spotKey) {
+          card.classList.remove('border', 'border-azulProfundo/15');
+          card.classList.add('border-2', 'border-azulProfundo');
+          pin.classList.add('selected');
+        } else {
+          card.classList.remove('border-2', 'border-azulProfundo');
+          card.classList.add('border', 'border-azulProfundo/15');
+          pin.classList.remove('selected');
+        }
+      });
+    }
+
+    // Formulario de contacto en Cómo encontrarnos
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const rol = document.querySelector('input[name="rol"]:checked').value;
+      const eje = document.getElementById('eje').value;
+
+      document.getElementById('contact-form').classList.add('hidden');
+      const confBox = document.getElementById('form-confirmation');
+      document.getElementById('confirmation-text').textContent =
+        `Hola ${nombre}, hemos registrado tu solicitud bajo la modalidad "${rol}" en el área de ${eje}. Un integrante de Vinculación Social UVM se comunicará contigo muy pronto.`;
+      confBox.classList.remove('hidden');
+      showToast('Solicitud enviada a la Red Comunitaria');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('form-confirmation').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+    }
+
+    // Utilidad para copiar usuario de redes sociales al portapapeles
+    function copyHandle(text) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copiado al portapapeles: ${text}`);
+    }
+
+    // Notificación flotante tipo Toast
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    // Gesto interactivo de saludo al hacer clic en un monito
+    function triggerMonitoSaludo(stageEl, greetingText) {
+      if (!stageEl) return;
+      stageEl.classList.remove('is-waving');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('is-waving');
+      showToast(greetingText);
+      setTimeout(() => {
+        stageEl.classList.remove('is-waving');
+      }, 1500);
+    }
+
+    // Inicializar componentes dinámicos al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPrograms('Todos');
+    });
+  </script>
+</body>
+</html>
